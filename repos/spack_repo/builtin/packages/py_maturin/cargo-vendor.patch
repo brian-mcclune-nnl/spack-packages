@@ -1,0 +1,8 @@
+--- /dev/null	2026-04-06 20:35:03.476063700 +0000
++++ /mirrors/cargo-config.toml	2026-04-06 20:47:08.960016900 +0000
+@@ -0,0 +1,5 @@
++[source.crates-io]
++replace-with = "vendored-sources"
++
++[source.vendored-sources]
++directory = "vendor"

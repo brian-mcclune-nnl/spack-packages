@@ -59,3 +59,15 @@ class PyMaturin(PythonPackage):
     # This seems to still be an issue for others
     depends_on("bzip2")
     depends_on("c", type="build")
+
+    # Enable installation on air-gapped machines
+    variant("vendored", default=False, description="Use vendored cargo dependencies")
+    resource(
+        name="vendor",
+        url="https://github.com/brian-mcclune-nnl/spack-packages/releases/download/v2026.03.0-cargo-vendor/maturin-1.10.2-vendor.tar.gz",
+        sha256="7dbea796a6ae327fdf829b9feffddb0b148d5a95e0634e825569835af417ed4c",
+        destination=".",        # extracts relative to the source root
+        placement="vendor",     # puts contents into a vendor/ directory
+        when="@1.10.2: +vendored",
+    )
+    patch("cargo-vendor.patch", sha256="5730d85b4da32f7c12bd87cf01faa3acf021bf9ec33f21598e784eea08c6c4c2", when="+vendored")
