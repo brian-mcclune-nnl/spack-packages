@@ -33,3 +33,15 @@ class PyRpdsPy(PythonPackage):
     depends_on("rust@1.85:", type="build", when="@0.25:")
     depends_on("rust@1.76:", type="build", when="@0.19:")
     depends_on("rust@1.60:", type="build")
+
+    # Enable installation on air-gapped machines
+    variant("vendored", default=False, description="Use vendored cargo dependencies")
+    resource(
+        name="vendor",
+        url="https://github.com/brian-mcclune-nnl/spack-packages/releases/download/v2026.03.0-cargo-vendor/rpds_py-0.27.1-vendor.tar.gz",
+        sha256="a6b4556218e4f7dfdf7a9fae4f326e023c9e049f24cc994025903f107b9bcf7f",
+        destination=".",        # extracts relative to the source root
+        placement="vendor",     # puts contents into a vendor/ directory
+        when="@0.27.1: +vendored",
+    )
+    patch("cargo-vendor.patch", sha256="ee0cbfc7c99118e5fb1de593e1acf106fd889013afb12debc8996997fd6e07d9", when="+vendored")
